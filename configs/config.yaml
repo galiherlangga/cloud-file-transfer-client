@@ -1,0 +1,40 @@
+server:
+  url: "ws://localhost:8080/ws"
+  api_url: "http://localhost:8080/api/v1"
+  api_key: ""
+
+client:
+  id: "client-001"
+  data_dir: "./data"
+
+upload:
+  max_file_size: 5368709120
+  timeout: 300
+  max_retries: 3
+
+  chunked_upload:
+    threshold: 52428800
+    chunk_size: 5242880
+    max_concurrent_chunks: 3
+    enable_resume: true
+    chunk_timeout: 60
+    state_dir: "./state"
+
+  batch_upload:
+    max_workers: 3
+    max_batch_size: 50
+    enable_progress: true
+    max_total_size: 10737418240
+    worker_timeout: 600
+    enable_retry_failed: true
+
+connection:
+  reconnect_attempts: 5
+  reconnect_interval: 10
+  connection_timeout: 30
+  heartbeat_interval: 30
+
+logging:
+  level: "info"
+  format: "json"
+  file: "./logs/client.log"

@@ -1,0 +1,95 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Go workspace file
+go.work
+
+# IDE files
+.vscode/
+.idea/
+.zed/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Application specific
+/client
+/logs/*.log
+/data/*
+!/data/.gitkeep
+/uploads/*
+!/uploads/.gitkeep
+/config/local.*
+/config/*.local.*
+*.local
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Certificate files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Build artifacts
+/dist/
+/build/
+/bin/
+
+# Docker
+.docker/
+
+# Test coverage
+coverage.out
+coverage.html
+
+# Air (live reload tool)
+.air.toml
+tmp/
+
+# Debug files
+debug
+debug.test
+main
+
+# Local development
+/vendor/
+
+# Over-engineered components (removed)
+*.removed
+*.original
+internal/monitoring.removed/
+internal/metrics.removed/
+internal/security.removed/
+backup/

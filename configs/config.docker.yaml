@@ -1,0 +1,61 @@
+# Simplified File Transfer Client Configuration
+# Focus on essential functionality with chunked upload capabilities
+
+# Server connection settings
+server:
+  url: "ws://file_transfer_server:8080/ws" # WebSocket server URL
+  api_url: "http://file_transfer_server:8080/api/v1" # REST API base URL
+  api_key: "" # API key for authentication (set via env: CLIENT_SERVER_API_KEY)
+
+# Client identification and local settings
+client:
+  id: "client-001" # Unique client identifier
+  data_dir: "./data" # Directory containing files to upload
+
+# Upload configuration - CHUNKED UPLOAD SYSTEM PRESERVED
+upload:
+  max_file_size: 5368709120 # 5GB maximum file size
+  timeout: 300 # Upload timeout in seconds (5 minutes)
+  max_retries: 3 # Maximum retry attempts for failed uploads
+
+  # Chunked upload settings - ESSENTIAL FOR LARGE FILES
+  chunked_upload:
+    threshold: 52428800 # 50MB - files larger than this use chunked upload
+    chunk_size: 5242880 # 5MB per chunk
+    max_concurrent_chunks: 3 # Number of concurrent chunk uploads
+    enable_resume: true # Enable resume capability for interrupted uploads
+    chunk_timeout: 60 # Timeout per chunk in seconds
+    state_dir: "./state" # Directory for storing upload progress state
+
+  # Batch upload settings - MULTIPLE FILE HANDLING
+  batch_upload:
+    max_workers: 3 # Number of parallel upload workers
+    max_batch_size: 50 # Maximum files per batch
+    enable_progress: true # Enable progress reporting for batch uploads
+    max_total_size: 10737418240 # 10GB maximum total batch size
+    worker_timeout: 600 # Timeout per worker in seconds (10 minutes)
+    enable_retry_failed: true # Retry failed uploads in batch
+
+# Connection management
+connection:
+  reconnect_attempts: 5 # Maximum reconnection attempts (0 = infinite)
+  reconnect_interval: 10 # Seconds between reconnection attempts
+  connection_timeout: 30 # Connection timeout in seconds
+  heartbeat_interval: 30 # Heartbeat/ping interval in seconds
+
+# Logging configuration
+logging:
+  level: "info" # Log level: debug, info, warn, error
+  format: "json" # Log format: json or text
+  file: "./logs/client.log" # Log file path
+
+# Environment Variable Overrides:
+# CLIENT_SERVER_URL - Override server.url
+# CLIENT_SERVER_API_URL - Override server.api_url
+# CLIENT_SERVER_API_KEY - Override server.api_key
+# CLIENT_CLIENT_ID - Override client.id
+# CLIENT_CLIENT_DATA_DIR - Override client.data_dir
+# CLIENT_LOGGING_LEVEL - Override logging.level
+# CLIENT_UPLOAD_CHUNKED_UPLOAD_THRESHOLD - Override chunked upload threshold
+# CLIENT_UPLOAD_CHUNKED_UPLOAD_CHUNK_SIZE - Override chunk size
+# CLIENT_CONNECTION_RECONNECT_ATTEMPTS - Override reconnection attempts

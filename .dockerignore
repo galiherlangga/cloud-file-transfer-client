@@ -1,0 +1,91 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+docs/
+.zed/
+
+# Development files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Build artifacts
+/client
+/dist/
+/build/
+/bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test files
+*.test
+*.out
+coverage.html
+coverage.out
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs (don't include in image, use volumes)
+/logs/*.log
+/logs/*
+
+# Data files (don't include in image, use volumes)
+/data/*
+!/data/.gitkeep
+
+# Local config overrides
+/configs/*.local.*
+/configs/local.*
+
+# Certificate files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Docker files themselves
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# CI/CD files
+.github/
+.gitlab-ci.yml
+.travis.yml
+.circleci/
+
+# Development tools
+.air.toml
+tmp/
+vendor/
+
+# Scripts that shouldn't be in container
+/scripts/install.sh
+/scripts/setup.sh
+/scripts/deploy.sh

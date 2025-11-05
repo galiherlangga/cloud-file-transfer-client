@@ -1,0 +1,191 @@
+# Cloud-Client File Transfer System - Client Configuration
+# Copy this file to config.yaml and customize for your environment
+
+# Server connection settings
+server:
+  # WebSocket server URL (use wss:// for secure connections)
+  url: "ws://localhost:8080/ws"
+
+  # API base URL for file uploads (use https:// for secure connections)
+  api_url: "http://localhost:8080/api/v1"
+
+  # Authentication
+  api_key: "your-api-key-here"
+
+  # TLS/SSL settings
+  tls:
+    enabled: false
+    verify_cert: true
+    cert_file: ""
+    key_file: ""
+    ca_file: ""
+
+# Client identification and settings
+client:
+  # Unique client identifier (alphanumeric, hyphens, underscores only)
+  id: "restaurant1"
+
+  # Directory containing files to be uploaded
+  data_dir: "./data"
+
+  # Default file to upload when no specific file is requested
+  default_file: "clientfile.bin"
+
+  # File patterns to include/exclude
+  file_patterns:
+    include:
+      - "*.bin"
+      - "*.log"
+      - "*.json"
+      - "*.txt"
+    exclude:
+      - "*.tmp"
+      - "*.lock"
+      - ".*"
+
+# Connection management
+connection:
+  # Initial connection timeout (seconds)
+  timeout: 30
+
+  # Reconnection settings
+  reconnect:
+    enabled: true
+    initial_interval: 5     # Initial delay before first reconnect attempt (seconds)
+    max_interval: 60        # Maximum delay between reconnect attempts (seconds)
+    multiplier: 2.0         # Backoff multiplier for exponential backoff
+    max_retries: -1         # Maximum retry attempts (-1 for unlimited)
+    randomization: 0.1      # Jitter factor (0.0 to 1.0)
+
+  # Heartbeat/ping settings
+  heartbeat:
+    enabled: true
+    interval: 30            # Ping interval (seconds)
+    timeout: 10             # Ping timeout (seconds)
+    max_failures: 3         # Max failed pings before reconnect
+
+# File upload settings
+upload:
+  # Maximum file size in bytes (100MB default)
+  max_file_size: 104857600
+
+  # Upload timeout (seconds)
+  timeout: 300
+
+  # Chunk size for streaming uploads (bytes)
+  chunk_size: 1048576     # 1MB chunks
+
+  # Number of retry attempts for failed uploads
+  max_retries: 3
+
+  # Retry delay (seconds)
+  retry_delay: 5
+
+  # Bandwidth throttling (bytes per second, 0 for unlimited)
+  bandwidth_limit: 0
+
+# Logging configuration
+logging:
+  # Log level: debug, info, warn, error, fatal
+  level: "info"
+
+  # Log format: text, json
+  format: "json"
+
+  # Log file path (empty for stdout only)
+  file: "./logs/client.log"
+
+  # Log rotation
+  rotation:
+    enabled: true
+    max_size: 100           # Maximum size in MB
+    max_files: 5            # Maximum number of old log files
+    max_age: 30             # Maximum age in days
+    compress: true          # Compress old log files
+
+  # Include caller information in logs (file:line)
+  include_caller: false
+
+# Health check settings
+health:
+  # Enable health check HTTP endpoint
+  enabled: true
+
+  # Health check server port
+  port: 8081
+
+  # Health check endpoint path
+  path: "/health"
+
+  # Include detailed information in health response
+  detailed: false
+
+# Security settings
+security:
+  # API request signing (if required by server)
+  request_signing:
+    enabled: false
+    algorithm: "HMAC-SHA256"
+    secret: ""
+
+  # File validation
+  file_validation:
+    # Validate file types before upload
+    enabled: true
+
+    # Allowed MIME types (empty for all)
+    allowed_types: []
+
+    # Maximum path depth
+    max_path_depth: 10
+
+    # Prevent directory traversal
+    prevent_traversal: true
+
+  # Rate limiting
+  rate_limiting:
+    # Enable client-side rate limiting
+    enabled: false
+
+    # Requests per minute
+    requests_per_minute: 60
+
+    # Burst size
+    burst_size: 10
+
+# Advanced settings
+advanced:
+  # Buffer sizes
+  read_buffer_size: 4096    # WebSocket read buffer (bytes)
+  write_buffer_size: 4096   # WebSocket write buffer (bytes)
+
+  # Connection pooling
+  max_idle_conns: 10
+  max_conns_per_host: 10
+  idle_conn_timeout: 90     # seconds
+
+  # Timeouts
+  dial_timeout: 30          # Connection establishment timeout (seconds)
+  keep_alive: 30            # TCP keep-alive interval (seconds)
+
+  # Memory management
+  max_memory_usage: 268435456  # Maximum memory usage (256MB)
+  gc_interval: 60             # Garbage collection interval (seconds)
+
+# Development/debug settings (disable in production)
+development:
+  # Enable debug mode
+  debug: false
+
+  # Enable pprof profiling endpoint
+  pprof_enabled: false
+  pprof_port: 6060
+
+  # Simulate network issues for testing
+  simulate_network_issues: false
+
+  # Mock file upload (don't actually upload files)
+  mock_upload: false
+
+  # Additional debug logging
+  verbose_logging: false

@@ -1,0 +1,50 @@
+services:
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: file-transfer-client
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - CLIENT_SERVER_URL=ws://file_transfer_server:8080/ws
+      - CLIENT_SERVER_API_URL=http://file_transfer_server:8080/api/v1
+      - CLIENT_UPLOAD_CHUNKED_UPLOAD_THRESHOLD=52428800
+
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./state:/app/state
+      - ./configs:/app/configs:ro
+    networks:
+      - file-transfer
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "client"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  data-generator:
+    image: alpine:latest
+    container_name: test-data-generator
+    profiles: ["dev", "testing"]
+    volumes:
+      - ./data:/data
+    command: >
+      sh -c "
+        echo 'Creating test files...'
+        dd if=/dev/urandom of=/data/small-test-10mb.bin bs=1M count=10 2>/dev/null
+        dd if=/dev/urandom of=/data/medium-test-75mb.bin bs=1M count=75 2>/dev/null
+        dd if=/dev/urandom of=/data/large-test-150mb.bin bs=1M count=150 2>/dev/null
+        dd if=/dev/urandom of=/data/clientfile.bin bs=1M count=100 2>/dev/null
+        echo 'Test files created:'
+        ls -lh /data/
+      "
+    restart: "no"
+
+networks:
+  file-transfer:
+    external: true
+    name: file-transfer-network
